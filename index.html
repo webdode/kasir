@@ -6,14 +6,27 @@
   <title>Aplikasi Kasir Toko Ecer & Grosir</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <!-- Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-16 lg:pb-0 w-full max-w-full overflow-x-hidden">
+<body class="app-body text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-16 lg:pb-0 w-full max-w-full overflow-x-hidden">
 
   <!-- TOP STATUS & HEADER BAR -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-2xs w-full max-w-full overflow-hidden">
+  <header class="app-header sticky top-0 z-40 w-full max-w-full overflow-hidden">
     <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6">
       
       <!-- Top Row: Brand & Action Controls -->
@@ -21,12 +34,12 @@
         
         <!-- Row 1: Brand & Right Quick Controls on Mobile -->
         <div class="flex items-center justify-between w-full md:w-auto min-w-0">
-          <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
-            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
-              <i class="fa-solid fa-cash-register text-sm sm:text-lg"></i>
+          <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+            <div class="brand-mark w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white shrink-0">
+              <i class="fa-solid fa-cash-register text-sm sm:text-base"></i>
             </div>
             <div class="min-w-0">
-              <h1 id="headerStoreName" class="font-bold text-sm sm:text-base lg:text-lg text-slate-900 leading-tight truncate">Toko Berkah Grosir & Ecer</h1>
+              <h1 id="headerStoreName" class="font-extrabold text-sm sm:text-base lg:text-[17px] text-slate-900 leading-tight truncate tracking-tight">Toko Berkah Grosir & Ecer</h1>
               <div class="text-[10px] sm:text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
                 <span class="hidden sm:inline">Sistem Kasir</span>
                 <span class="hidden sm:inline text-slate-300">•</span>
@@ -137,21 +150,21 @@
 
     <!-- ==================== TAB 1: KASIR (POS) ==================== -->
     <section id="view-pos" class="tab-view block">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start lg:items-stretch lg:h-[calc(100vh-140px)] lg:overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start lg:items-stretch lg:h-[calc(100vh-148px)] lg:overflow-hidden">
         
         <!-- Left: Product Catalog & Search (7 Cols on LG, 8 Cols on XL) -->
-        <div class="lg:col-span-7 xl:col-span-8 flex flex-col lg:h-full lg:overflow-hidden space-y-3.5 lg:space-y-0 lg:gap-3.5 min-h-0">
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col lg:h-full lg:overflow-hidden space-y-3.5 lg:space-y-0 lg:gap-4 min-h-0">
           <!-- Search & Filter Bar (Fixed on top of left panel on PC) -->
-          <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-xs border border-slate-200/90 shrink-0">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="pos-panel p-3 sm:p-3.5 shrink-0">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
               <div class="relative flex-1">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-magnifying-glass text-sm"></i>
                 </span>
-                <input type="text" id="posSearchInput" oninput="app.renderPosProducts()" placeholder="Cari nama barang / kategori (contoh: Sampoerna, Djarum, Beras, Kopi)..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-xs sm:text-sm">
+                <input type="text" id="posSearchInput" oninput="app.renderPosProducts()" placeholder="Cari barang atau kategori…" class="pos-search w-full pl-11 pr-4 h-11 text-sm">
               </div>
               <!-- Category Chips -->
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0" id="categoryFilterContainer">
+              <div class="cat-segment flex items-center gap-1 overflow-x-auto no-scrollbar" id="categoryFilterContainer">
                 <button onclick="app.setCategoryFilter('all')" class="cat-chip active" data-cat="all">Semua</button>
                 <button onclick="app.setCategoryFilter('Rokok')" class="cat-chip" data-cat="Rokok">Rokok</button>
                 <button onclick="app.setCategoryFilter('Sembako')" class="cat-chip" data-cat="Sembako">Sembako</button>
@@ -164,27 +177,35 @@
           <!-- Independent Scroll Wrapper for Product Catalog on PC -->
           <div class="lg:flex-1 lg:overflow-y-auto lg:pr-1.5 lg:pb-2 custom-scroll min-h-0">
             <!-- Product Grid: 1 col on mobile, 2 cols on tablet/laptop, 3 cols on wide PC -->
-            <div id="posProductGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-3.5">
+            <div id="posProductGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
               <!-- Product cards injected by app.renderPosProducts() -->
             </div>
           </div>
         </div>
 
         <!-- Right: Cart & Checkout (5 Cols on LG, 4 Cols on XL) - Independent Scroll on PC -->
-        <div id="posCartSection" class="lg:col-span-5 xl:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:h-full lg:overflow-y-auto custom-scroll min-h-0">
+        <div id="posCartSection" class="pos-panel lg:col-span-5 xl:col-span-4 flex flex-col lg:h-full lg:overflow-y-auto custom-scroll min-h-0 overflow-hidden">
           
           <!-- Cart Header -->
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-white shrink-0 sticky top-0 z-10">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-100 flex items-center justify-between bg-white shrink-0 sticky top-0 z-10">
             <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">
-                <i class="fa-solid fa-basket-shopping"></i>
-              </div>
-              <h2 class="font-bold text-sm sm:text-base text-slate-900">Keranjang Belanja</h2>
-              <span id="cartCountBadge" class="bg-indigo-600 text-white text-[11px] px-2 py-0.5 rounded-full font-bold">0</span>
+              <h2 class="font-extrabold text-[15px] sm:text-base text-slate-900 tracking-tight">Keranjang</h2>
+              <span id="cartCountBadge" class="bg-slate-900 text-white text-[11px] min-w-[22px] h-[22px] px-1.5 rounded-full font-bold inline-flex items-center justify-center tabular-nums">0</span>
             </div>
-            <button onclick="app.clearCart()" class="text-xs text-rose-500 hover:text-rose-700 hover:bg-rose-50 px-2 py-1 rounded-lg font-semibold transition">
-              <i class="fa-solid fa-trash-can mr-1"></i>Kosongkan
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="app.addCustomerBranch()" class="text-xs bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1 active:scale-95" title="Buat cabang keranjang untuk melayani pelanggan lain terlebih dahulu">
+                <i class="fa-solid fa-user-plus text-[11px]"></i>
+                <span>+ Cabang Pelanggan</span>
+              </button>
+              <button onclick="app.clearCart()" class="text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 px-2 py-1.5 rounded-lg font-semibold transition" title="Kosongkan keranjang pelanggan aktif">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Multi-Customer Branch Tabs (Cabang Pelanggan) -->
+          <div id="customerBranchBar" class="px-3.5 sm:px-4 py-2 bg-slate-100/80 border-b border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <!-- Injected dynamically by app.renderCustomerBranches() -->
           </div>
 
           <!-- Dynamic Active Cashier & Shift Bar with Closing Shift Action -->
@@ -193,12 +214,13 @@
           </div>
 
           <!-- Customer Info & Payment Type -->
-          <div class="px-3.5 py-2.5 bg-slate-50/80 border-b border-slate-100 grid grid-cols-12 gap-2 shrink-0">
-            <div class="col-span-7">
-              <input type="text" id="customerNameInput" placeholder="Nama Pelanggan (opsional)" class="text-xs w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-100 grid grid-cols-12 gap-2 shrink-0">
+            <div class="col-span-7 relative">
+              <i class="fa-regular fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+              <input type="text" id="customerNameInput" oninput="app.onCustomerMetaChange()" placeholder="Nama pelanggan (opsional)" class="pos-field w-full pl-8 pr-2.5 h-9 text-xs">
             </div>
             <div class="col-span-5">
-              <select id="paymentTypeSelect" class="text-xs w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-semibold text-slate-700">
+              <select id="paymentTypeSelect" onchange="app.onCustomerMetaChange()" class="pos-field w-full px-2.5 h-9 text-xs font-semibold text-slate-700">
                 <option value="Tunai">Tunai / Cash</option>
                 <option value="Transfer">Transfer / QRIS</option>
                 <option value="Hutang">Hutang / Bon</option>
@@ -207,59 +229,62 @@
           </div>
 
           <!-- Cart Item List -->
-          <div id="cartItemList" class="min-h-[160px] lg:flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/30 custom-scroll">
-            <div id="cartEmptyState" class="h-full flex flex-col items-center justify-center text-slate-400 py-8">
-              <i class="fa-solid fa-cart-arrow-down text-3xl mb-2 opacity-40"></i>
-              <p class="text-xs font-semibold text-slate-500">Keranjang masih kosong</p>
-              <p class="text-[11px] text-slate-400">Klik satuan barang untuk menambahkan</p>
+          <div id="cartItemList" class="min-h-[160px] lg:flex-1 overflow-y-auto px-4 sm:px-5 py-1 custom-scroll divide-y divide-slate-100">
+            <div id="cartEmptyState" class="h-full flex flex-col items-center justify-center text-slate-400 py-10">
+              <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-basket-shopping text-xl text-slate-300"></i>
+              </div>
+              <p class="text-sm font-semibold text-slate-600">Keranjang masih kosong</p>
+              <p class="text-xs text-slate-400 mt-0.5">Pilih satuan barang untuk menambahkan</p>
             </div>
           </div>
 
           <!-- Cart Summary & Checkout Button -->
-          <div class="p-3.5 border-t border-slate-200 bg-white space-y-2.5 shrink-0 mt-auto">
+          <div class="checkout-panel p-4 sm:p-5 space-y-3.5 shrink-0 mt-auto">
             
             <!-- Subtotal & Discount -->
-            <div class="space-y-1 text-xs">
-              <div class="flex justify-between items-center text-slate-500">
-                <span>Subtotal Belanja</span>
-                <span id="cartSubtotalText" class="font-semibold text-slate-700">Rp 0</span>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center text-slate-400">
+                <span>Subtotal</span>
+                <span id="cartSubtotalText" class="font-semibold text-slate-200 tabular-nums">Rp 0</span>
               </div>
-              <div class="flex justify-between items-center text-slate-500">
-                <span>Potongan Diskon (Rp)</span>
-                <input type="number" id="cartDiscountInput" oninput="app.updateCartSummary()" value="0" min="0" class="w-28 text-right px-2 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg font-semibold focus:bg-white focus:ring-1 focus:ring-indigo-500">
+              <div class="flex justify-between items-center text-slate-400">
+                <span>Diskon (Rp)</span>
+                <input type="number" id="cartDiscountInput" oninput="app.updateCartSummary()" value="0" min="0" class="checkout-field w-28 text-right px-2.5 h-8 text-xs font-semibold tabular-nums">
               </div>
             </div>
 
             <!-- Total Bayar Highlight -->
-            <div class="flex justify-between items-center bg-indigo-50/80 border border-indigo-100 px-3.5 py-2.5 rounded-xl">
-              <span class="font-bold text-xs uppercase tracking-wider text-indigo-950">Total Bayar</span>
-              <span id="cartTotalText" class="font-black text-lg text-indigo-600">Rp 0</span>
+            <div class="flex justify-between items-end pt-3 border-t border-white/10">
+              <span class="text-[11px] uppercase tracking-[0.14em] font-semibold text-slate-400 pb-1">Total Bayar</span>
+              <span id="cartTotalText" class="font-extrabold text-2xl sm:text-[28px] leading-none text-white tabular-nums tracking-tight">Rp 0</span>
             </div>
 
             <!-- Quick Cash Buttons -->
             <div class="grid grid-cols-4 gap-1.5">
-              <button onclick="app.setQuickCash('pas')" class="text-[11px] py-1.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 border border-slate-200 rounded-lg font-semibold text-slate-700 transition">Uang Pas</button>
-              <button onclick="app.setQuickCash(50000)" class="text-[11px] py-1.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 border border-slate-200 rounded-lg font-semibold text-slate-700 transition">50.000</button>
-              <button onclick="app.setQuickCash(100000)" class="text-[11px] py-1.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 border border-slate-200 rounded-lg font-semibold text-slate-700 transition">100.000</button>
-              <button onclick="app.setQuickCash(200000)" class="text-[11px] py-1.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 border border-slate-200 rounded-lg font-semibold text-slate-700 transition">200.000</button>
+              <button onclick="app.setQuickCash('pas')" class="quick-cash">Uang Pas</button>
+              <button onclick="app.setQuickCash(50000)" class="quick-cash">50.000</button>
+              <button onclick="app.setQuickCash(100000)" class="quick-cash">100.000</button>
+              <button onclick="app.setQuickCash(200000)" class="quick-cash">200.000</button>
             </div>
 
             <!-- Cash Tendered & Kembalian -->
-            <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
               <div>
-                <label class="block text-[11px] font-medium text-slate-500 mb-1">Uang Diterima (Rp)</label>
-                <input type="number" id="cashReceivedInput" oninput="app.calcKembalian()" placeholder="0" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Uang Diterima</label>
+                <input type="number" id="cashReceivedInput" oninput="app.calcKembalian()" placeholder="0" class="checkout-field w-full px-3 h-10 text-sm font-bold tabular-nums">
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-slate-500 mb-1">Kembalian</label>
-                <div id="cashChangeDisplay" class="px-3 py-1.5 bg-slate-100 rounded-lg text-sm font-bold text-slate-700 truncate">Rp 0</div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1.5">Kembalian</label>
+                <div id="cashChangeDisplay" class="change-display">Rp 0</div>
               </div>
             </div>
 
             <!-- Checkout Action -->
-            <button onclick="app.processCheckout()" id="btnProcessCheckout" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-indigo-200 flex items-center justify-center space-x-2 transition disabled:opacity-50">
-              <i class="fa-solid fa-check-circle"></i>
-              <span>SELESAIKAN TRANSAKSI (F9)</span>
+            <button onclick="app.processCheckout()" id="btnProcessCheckout" class="checkout-btn w-full h-12 text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+              <i class="fa-solid fa-check"></i>
+              <span>Selesaikan Transaksi</span>
+              <kbd class="hidden sm:inline-flex ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-black/15 text-emerald-50">F9</kbd>
             </button>
           </div>
         </div>
@@ -267,18 +292,18 @@
       </div>
 
       <!-- MOBILE STICKY BOTTOM CART BAR (Only on screens < lg) -->
-      <div id="mobileCartFloatingBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 shadow-2xl border-t border-slate-700 flex items-center justify-between gap-3">
+      <div id="mobileCartFloatingBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 border-t border-white/10 flex items-center justify-between gap-3" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="relative w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+          <div class="relative w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
             <i class="fa-solid fa-basket-shopping text-sm"></i>
-            <span id="mobileCartCountBadge" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-950 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900">0</span>
+            <span id="mobileCartCountBadge" class="absolute -top-1.5 -right-1.5 bg-emerald-400 text-slate-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 tabular-nums">0</span>
           </div>
           <div class="min-w-0">
-            <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Total Keranjang</span>
-            <span id="mobileCartTotalText" class="block font-black text-sm text-white truncate">Rp 0</span>
+            <span class="block text-[10px] text-slate-400 uppercase tracking-[0.12em] font-semibold">Total</span>
+            <span id="mobileCartTotalText" class="block font-extrabold text-base text-white truncate tabular-nums">Rp 0</span>
           </div>
         </div>
-        <button onclick="app.scrollToCart()" class="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 shrink-0 transition">
+        <button onclick="app.scrollToCart()" class="px-4 h-10 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition">
           <span>Lihat Keranjang</span>
           <i class="fa-solid fa-arrow-down text-[10px]"></i>
         </button>

@@ -187,6 +187,7 @@ class KasirApp {
 
     // Load persisted state from LocalStorage
     this.loadState();
+    this.initCustomerBranches();
 
     // Setup Cross-Device / Tab Session Sync Channel
     this.initDeviceSessionSync();
@@ -202,6 +203,8 @@ class KasirApp {
     this.renderCashierCounterOptions();
     this.updateRoleUI();
     this.updateCashierShiftUI();
+    this.renderCustomerBranches();
+    this.renderCart();
     this.renderPosProducts();
     this.updateCartSummary();
     this.renderTransactionHistory();
@@ -1142,15 +1145,15 @@ class KasirApp {
       if (cashierContainer) {
         const shortShift = (this.cashierSession.shift || "Shift 1").split(" ")[0];
         cashierContainer.innerHTML = `
-          <div class="flex items-center justify-between w-full md:w-auto h-9 bg-indigo-50 border border-indigo-200 rounded-lg shadow-2xs overflow-hidden max-w-full">
-            <button type="button" onclick="app.openEmployeeLoginModal()" class="flex items-center space-x-1.5 px-2.5 h-full hover:bg-indigo-100 text-indigo-950 text-[11px] sm:text-xs font-semibold transition active:scale-95 min-w-0 flex-1 truncate" title="Ganti Petugas Kasir / Shift">
-              <i class="fa-solid fa-id-badge text-indigo-600 shrink-0"></i>
-              <span class="truncate font-bold">${this.cashierSession.employeeName || 'Pegawai 1'}</span>
-              <span class="text-indigo-300">•</span>
-              <span class="text-indigo-700 shrink-0">${this.cashierSession.cashierNumber || 'Kasir 1'}</span>
-              <span class="bg-indigo-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0">${shortShift}</span>
+          <div class="flex items-center justify-between w-full md:w-auto h-9 bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden max-w-full">
+            <button type="button" onclick="app.openEmployeeLoginModal()" class="flex items-center space-x-2 px-3 h-full hover:bg-slate-50 text-slate-700 text-[11px] sm:text-xs font-medium transition active:scale-95 min-w-0 flex-1 truncate" title="Ganti Petugas Kasir / Shift">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+              <span class="truncate font-bold text-slate-900">${this.cashierSession.employeeName || 'Pegawai 1'}</span>
+              <span class="text-slate-300">/</span>
+              <span class="text-slate-500 shrink-0">${this.cashierSession.cashierNumber || 'Kasir 1'}</span>
+              <span class="bg-slate-900 text-emerald-300 text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0">${shortShift}</span>
             </button>
-            <button type="button" onclick="event.stopPropagation(); app.logoutCashier();" class="px-3 min-w-[36px] h-full flex items-center justify-center text-rose-500 hover:text-white hover:bg-rose-600 bg-rose-50/60 border-l border-indigo-200 transition shrink-0 active:scale-95 cursor-pointer" title="Logout / Keluar Petugas Kasir">
+            <button type="button" onclick="event.stopPropagation(); app.logoutCashier();" class="px-3 min-w-[36px] h-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 border-l border-slate-200 transition shrink-0 active:scale-95 cursor-pointer" title="Logout / Keluar Petugas Kasir">
               <i class="fa-solid fa-power-off text-sm"></i>
             </button>
           </div>
@@ -1160,18 +1163,17 @@ class KasirApp {
       // --- CART: ACTIVE CASHIER BAR ---
       if (cartCashierBar) {
         cartCashierBar.innerHTML = `
-          <div class="px-3.5 py-2 bg-indigo-50/50 border-b border-indigo-100/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-            <div class="flex items-center gap-1.5 min-w-0 flex-1">
-              <i class="fa-solid fa-user-tag text-indigo-600 text-xs shrink-0"></i>
-              <span class="truncate">Petugas: <b class="text-slate-900">${this.cashierSession.cashierNumber || 'Kasir 1'} (${this.cashierSession.employeeName || 'Pegawai 1'})</b></span>
-              <span class="text-slate-300">•</span>
-              <span class="font-bold text-indigo-700 shrink-0">${(this.cashierSession.shift || 'Shift 1').split(' ')[0]}</span>
+          <div class="px-4 sm:px-5 py-2.5 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-emerald-300 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-user"></i></span>
+              <span class="truncate"><b class="text-slate-900 font-semibold">${this.cashierSession.employeeName || 'Pegawai 1'}</b> · ${this.cashierSession.cashierNumber || 'Kasir 1'}</span>
+              <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-px rounded-md shrink-0">${(this.cashierSession.shift || 'Shift 1').split(' ')[0]}</span>
             </div>
-            <div class="flex items-center gap-2 shrink-0 ml-auto">
-              <button onclick="app.openShiftReportModal()" class="text-[10px] text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200 font-bold transition" title="Lihat rekap penjualan & uang di laci shift ini">
-                <i class="fa-solid fa-calculator mr-1"></i>Rekap Shift
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+              <button onclick="app.openShiftReportModal()" class="text-[11px] text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 font-semibold transition" title="Lihat rekap penjualan & uang di laci shift ini">
+                <i class="fa-solid fa-calculator mr-1 text-slate-400"></i>Rekap Shift
               </button>
-              <button onclick="app.openEmployeeLoginModal()" class="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold underline" title="Ganti kasir / shift">
+              <button onclick="app.openEmployeeLoginModal()" class="text-[11px] text-slate-500 hover:text-slate-900 px-2 py-1 rounded-lg font-semibold transition" title="Ganti kasir / shift">
                 Ganti
               </button>
             </div>
@@ -2350,9 +2352,12 @@ class KasirApp {
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div class="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
-          <i class="fa-solid fa-magnifying-glass text-3xl mb-2 opacity-50"></i>
-          <p class="text-sm font-medium">Barang tidak ditemukan</p>
+        <div class="col-span-full py-14 text-center text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-50 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-magnifying-glass text-lg text-slate-300"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-600">Barang tidak ditemukan</p>
+          <p class="text-xs text-slate-400 mt-0.5">Coba kata kunci atau kategori lain</p>
         </div>
       `;
       return;
@@ -2372,14 +2377,14 @@ class KasirApp {
         return `
           <button onclick="app.addToCart('${prod.id}', '${unit.unitName}')" 
                   ${disabled ? "disabled" : ""} 
-                  class="flex flex-col justify-between text-left p-2 rounded-xl border transition active:scale-[0.98] min-w-0 w-full overflow-hidden ${disabled ? 'opacity-45 bg-slate-100 border-slate-200 cursor-not-allowed' : 'bg-slate-50/80 border-slate-200/90 hover:border-indigo-500 hover:bg-indigo-50/60 hover:shadow-2xs'}">
+                  class="unit-tile flex flex-col text-left min-w-0 w-full overflow-hidden">
             <div class="flex items-center justify-between w-full gap-1 min-w-0">
-              <span class="font-bold text-xs text-slate-900 truncate">${unit.unitName}</span>
-              <span class="text-[9px] text-slate-500 bg-white px-1 py-0.5 rounded border border-slate-200/80 font-mono shrink-0">${unit.multiplier > 1 ? 'x' + unit.multiplier : '1 ' + prod.baseUnit}</span>
+              <span class="font-semibold text-xs text-slate-700 truncate">${unit.unitName}</span>
+              <span class="text-[9px] text-slate-400 font-medium shrink-0 tabular-nums">${unit.multiplier > 1 ? '×' + unit.multiplier : '1 ' + prod.baseUnit}</span>
             </div>
-            <div class="flex items-baseline justify-between w-full mt-1.5 gap-1 min-w-0">
-              <span class="text-xs font-black text-indigo-600 truncate">Rp ${unit.sellPrice.toLocaleString("id-ID")}</span>
-              <span class="text-[9px] font-semibold shrink-0 ${disabled ? 'text-rose-500' : 'text-emerald-700'}">
+            <div class="flex items-baseline justify-between w-full mt-1 gap-1 min-w-0">
+              <span class="text-[13px] font-bold text-slate-900 truncate tabular-nums">Rp ${unit.sellPrice.toLocaleString("id-ID")}</span>
+              <span class="text-[10px] font-semibold shrink-0 tabular-nums ${disabled ? 'text-rose-500' : 'text-slate-400'}">
                 ${disabled ? 'Habis' : canSellQty.toLocaleString('id-ID')}
               </span>
             </div>
@@ -2388,32 +2393,316 @@ class KasirApp {
       }).join("");
 
       return `
-        <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-xs border border-slate-200/90 flex flex-col justify-between hover:border-slate-300 hover:shadow-sm transition w-full max-w-full overflow-hidden">
+        <div class="product-card flex flex-col w-full max-w-full overflow-hidden">
           <div class="w-full min-w-0">
-            <!-- Top Badge Row -->
-            <div class="flex items-center justify-between gap-1.5 mb-1.5 w-full min-w-0">
-              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 truncate">${prod.category}</span>
-              <span class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md shrink-0 ${isOutOfStock ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'}">
+            <!-- Top Row: Category & Stock -->
+            <div class="flex items-center justify-between gap-2 mb-2 w-full min-w-0">
+              <span class="text-[10px] uppercase font-semibold tracking-[0.12em] text-slate-400 truncate">${prod.category}</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums ${isOutOfStock ? 'text-rose-600' : 'text-slate-600'}">
+                <span class="w-1.5 h-1.5 rounded-full ${isOutOfStock ? 'bg-rose-500' : 'bg-emerald-500'}"></span>
                 ${prod.stock.toLocaleString('id-ID')} ${prod.baseUnit}
               </span>
             </div>
 
             <!-- Product Title -->
-            <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug mb-1.5 truncate">${prod.name}</h3>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug tracking-tight truncate" title="${prod.name}">${prod.name}</h3>
             
             <!-- Real-time Multi-Unit Breakdown -->
-            <div class="text-[10px] sm:text-[11px] text-slate-600 bg-indigo-50/40 px-2.5 py-1.5 rounded-xl border border-indigo-100/80 mb-2.5 flex items-start gap-1.5 w-full min-w-0">
-              <i class="fa-solid fa-cubes-stacked text-indigo-500 text-xs mt-0.5 shrink-0"></i>
-              <span class="leading-tight truncate w-full" title="${breakdownText}"><b class="text-slate-700">Stok:</b> ${breakdownText}</span>
-            </div>
+            <p class="text-[11px] text-slate-500 mt-1 mb-3 truncate" title="${breakdownText}">
+              <i class="fa-solid fa-layer-group text-slate-300 mr-1"></i>${breakdownText}
+            </p>
 
-            <div class="grid grid-cols-2 gap-1.5 w-full min-w-0">
+            <div class="grid grid-cols-2 gap-2 w-full min-w-0">
               ${unitButtons}
             </div>
           </div>
         </div>
       `;
     }).join("");
+  }
+
+  // ==================== MULTI-CUSTOMER BRANCHES (CABANG PELANGGAN) ====================
+  initCustomerBranches() {
+    let savedBranches = null;
+    try {
+      const raw = localStorage.getItem("toko_customer_branches");
+      if (raw) savedBranches = JSON.parse(raw);
+    } catch (e) {
+      savedBranches = null;
+    }
+
+    if (Array.isArray(savedBranches) && savedBranches.length > 0) {
+      this.customerBranches = savedBranches.map((b, idx) => {
+        const num = b.number || (idx + 1);
+        const restoredCart = Array.isArray(b.cart) ? b.cart.map(item => {
+          const liveProd = this.products.find(p => p.id === (item.product && item.product.id)) || item.product;
+          const liveUnit = (liveProd && liveProd.units && liveProd.units.find(u => u.unitName === (item.unit && item.unit.unitName))) || item.unit;
+          return {
+            ...item,
+            product: liveProd,
+            unit: liveUnit
+          };
+        }).filter(item => item.product && item.unit) : [];
+
+        return {
+          id: b.id || ("BRANCH-" + num + "-" + Date.now()),
+          number: num,
+          defaultLabel: b.defaultLabel || `Pelanggan ${num}`,
+          customerName: b.customerName || "",
+          paymentType: b.paymentType || "Tunai",
+          discount: Number(b.discount) || 0,
+          cashReceived: b.cashReceived !== undefined ? b.cashReceived : "",
+          cart: restoredCart
+        };
+      });
+    } else {
+      this.customerBranches = [
+        {
+          id: "BRANCH-1",
+          number: 1,
+          defaultLabel: "Pelanggan 1",
+          customerName: "",
+          paymentType: "Tunai",
+          discount: 0,
+          cashReceived: "",
+          cart: []
+        }
+      ];
+    }
+
+    const savedActiveId = localStorage.getItem("toko_active_branch_id");
+    const foundActive = this.customerBranches.find(b => b.id === savedActiveId);
+    this.activeBranchId = foundActive ? foundActive.id : this.customerBranches[0].id;
+    this.loadActiveBranchToUI();
+  }
+
+  saveCustomerBranches() {
+    try {
+      localStorage.setItem("toko_customer_branches", JSON.stringify(this.customerBranches));
+      localStorage.setItem("toko_active_branch_id", this.activeBranchId);
+    } catch (e) {
+      console.warn("Gagal menyimpan cabang pelanggan:", e);
+    }
+  }
+
+  getActiveBranch() {
+    if (!this.customerBranches || this.customerBranches.length === 0) {
+      this.initCustomerBranches();
+    }
+    let branch = this.customerBranches.find(b => b.id === this.activeBranchId);
+    if (!branch) {
+      branch = this.customerBranches[0];
+      this.activeBranchId = branch.id;
+    }
+    return branch;
+  }
+
+  syncActiveBranchFromUI() {
+    const branch = this.getActiveBranch();
+    if (!branch) return;
+
+    branch.cart = this.cart;
+    const nameEl = document.getElementById("customerNameInput");
+    const payEl = document.getElementById("paymentTypeSelect");
+    const discEl = document.getElementById("cartDiscountInput");
+    const cashEl = document.getElementById("cashReceivedInput");
+
+    if (nameEl) branch.customerName = nameEl.value;
+    if (payEl) branch.paymentType = payEl.value || "Tunai";
+    if (discEl) branch.discount = Math.max(0, Number(discEl.value) || 0);
+    if (cashEl) branch.cashReceived = cashEl.value;
+
+    this.saveCustomerBranches();
+  }
+
+  loadActiveBranchToUI() {
+    const branch = this.getActiveBranch();
+    if (!branch) return;
+
+    this.cart = Array.isArray(branch.cart) ? branch.cart : [];
+
+    const nameEl = document.getElementById("customerNameInput");
+    const payEl = document.getElementById("paymentTypeSelect");
+    const discEl = document.getElementById("cartDiscountInput");
+    const cashEl = document.getElementById("cashReceivedInput");
+
+    if (nameEl) nameEl.value = branch.customerName || "";
+    if (payEl) payEl.value = branch.paymentType || "Tunai";
+    if (discEl) discEl.value = branch.discount || 0;
+    if (cashEl) cashEl.value = branch.cashReceived !== undefined && branch.cashReceived !== null ? branch.cashReceived : "";
+  }
+
+  onCustomerMetaChange() {
+    this.syncActiveBranchFromUI();
+    this.renderCustomerBranches();
+  }
+
+  addCustomerBranch() {
+    const canSell = this.isCashierLoggedIn || this.currentRole === "admin" || this.currentRole === "owner";
+    if (!canSell) {
+      this.showToast("Silakan Login terlebih dahulu sebelum membuat cabang pelanggan!", "warning");
+      this.openRoleChoiceModal();
+      return;
+    }
+
+    this.syncActiveBranchFromUI();
+
+    // Cari nomor urutan pelanggan berikutnya yang belum dipakai (misal 1, 2, 3...)
+    const usedNumbers = this.customerBranches.map(b => b.number);
+    let nextNum = 1;
+    while (usedNumbers.includes(nextNum)) {
+      nextNum++;
+    }
+
+    const newBranch = {
+      id: "BRANCH-" + nextNum + "-" + Date.now().toString(36),
+      number: nextNum,
+      defaultLabel: `Pelanggan ${nextNum}`,
+      customerName: "",
+      paymentType: "Tunai",
+      discount: 0,
+      cashReceived: "",
+      cart: []
+    };
+
+    this.customerBranches.push(newBranch);
+    this.activeBranchId = newBranch.id;
+
+    this.loadActiveBranchToUI();
+    this.saveCustomerBranches();
+    this.renderCustomerBranches();
+    this.renderCart();
+    this.renderPosProducts();
+
+    this.showToast(`Beralih ke ${newBranch.defaultLabel}. Keranjang pelanggan sebelumnya disimpan sementara.`, "info");
+  }
+
+  switchCustomerBranch(branchId) {
+    if (branchId === this.activeBranchId) return;
+    const target = this.customerBranches.find(b => b.id === branchId);
+    if (!target) return;
+
+    this.syncActiveBranchFromUI();
+    this.activeBranchId = target.id;
+    this.loadActiveBranchToUI();
+    this.saveCustomerBranches();
+    this.renderCustomerBranches();
+    this.renderCart();
+    this.renderPosProducts();
+  }
+
+  closeCustomerBranch(branchId, isAfterCheckout = false) {
+    const target = this.customerBranches.find(b => b.id === branchId);
+    if (!target) return;
+
+    // Jika hanya ada 1 tab cabang, cukup kosongkan isinya dan reset ke Pelanggan 1
+    if (this.customerBranches.length <= 1) {
+      target.number = 1;
+      target.defaultLabel = "Pelanggan 1";
+      target.customerName = "";
+      target.paymentType = "Tunai";
+      target.discount = 0;
+      target.cashReceived = "";
+      target.cart = [];
+      this.cart = target.cart;
+      this.loadActiveBranchToUI();
+      this.saveCustomerBranches();
+      this.renderCustomerBranches();
+      this.renderCart();
+      this.renderPosProducts();
+      return;
+    }
+
+    const label = target.customerName && target.customerName.trim()
+      ? `${target.defaultLabel} (${target.customerName.trim()})`
+      : target.defaultLabel;
+
+    if (!isAfterCheckout && target.cart && target.cart.length > 0) {
+      const ok = confirm(`Tutup & batalkan keranjang "${label}" yang masih berisi ${target.cart.length} macam barang?`);
+      if (!ok) return;
+    }
+
+    this.customerBranches = this.customerBranches.filter(b => b.id !== branchId);
+
+    if (this.activeBranchId === branchId) {
+      // Utamakan kembali ke cabang pelanggan yang sedang memiliki barang tertunda di keranjang
+      const waitingBranch = this.customerBranches.find(b => b.cart && b.cart.length > 0) || this.customerBranches[0];
+      this.activeBranchId = waitingBranch.id;
+      this.loadActiveBranchToUI();
+
+      if (isAfterCheckout && waitingBranch.cart && waitingBranch.cart.length > 0) {
+        const waitingLabel = waitingBranch.customerName && waitingBranch.customerName.trim()
+          ? `${waitingBranch.defaultLabel} (${waitingBranch.customerName.trim()})`
+          : waitingBranch.defaultLabel;
+        setTimeout(() => {
+          this.showToast(`Otomatis kembali ke keranjang ${waitingLabel} yang tertunda.`, "info");
+        }, 300);
+      }
+    }
+
+    this.saveCustomerBranches();
+    this.renderCustomerBranches();
+    this.renderCart();
+    this.renderPosProducts();
+  }
+
+  getReservedStockInOtherBranches(productId) {
+    if (!Array.isArray(this.customerBranches)) return 0;
+    let reserved = 0;
+    for (const b of this.customerBranches) {
+      if (b.id === this.activeBranchId) continue;
+      if (!Array.isArray(b.cart)) continue;
+      for (const item of b.cart) {
+        if (item.product && item.product.id === productId && item.unit) {
+          reserved += (item.qty * item.unit.multiplier);
+        }
+      }
+    }
+    return reserved;
+  }
+
+  renderCustomerBranches() {
+    const bar = document.getElementById("customerBranchBar");
+    if (!bar) return;
+
+    if (!this.customerBranches || this.customerBranches.length === 0) {
+      this.initCustomerBranches();
+    }
+
+    const showClose = this.customerBranches.length > 1;
+
+    const tabsHtml = this.customerBranches.map(b => {
+      const isActive = b.id === this.activeBranchId;
+      const currentCart = isActive ? this.cart : (b.cart || []);
+      const totalQty = currentCart.reduce((sum, item) => sum + item.qty, 0);
+      const hasPending = totalQty > 0;
+      const customName = (b.customerName || "").trim();
+      const displayLabel = customName ? `${b.defaultLabel} • ${customName}` : b.defaultLabel;
+      const stateClass = isActive ? "is-active" : (hasPending ? "has-pending" : "");
+      const iconClass = isActive
+        ? "fa-user-check text-emerald-400"
+        : (hasPending ? "fa-clock text-amber-500 animate-pulse" : "fa-user text-slate-400");
+
+      return `
+        <div onclick="app.switchCustomerBranch('${b.id}')" class="branch-tab ${stateClass}" title="${hasPending && !isActive ? 'Pesanan tertunda (' + totalQty + ' barang) — Klik untuk melanjutkan' : 'Klik untuk beralih ke ' + displayLabel}">
+          <i class="fa-solid ${iconClass} text-[10px]"></i>
+          <span class="max-w-[125px] truncate">${displayLabel}</span>
+          <span class="branch-tab-badge">${totalQty}</span>
+          ${showClose ? `
+            <button type="button" onclick="event.stopPropagation(); app.closeCustomerBranch('${b.id}', false);" class="branch-tab-close" title="Tutup cabang ${displayLabel}">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    bar.innerHTML = `
+      ${tabsHtml}
+      <button type="button" onclick="app.addCustomerBranch()" class="w-8 h-8 rounded-lg bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border border-dashed border-slate-300 hover:border-emerald-300 flex items-center justify-center text-xs shrink-0 transition" title="Tambah Cabang Pelanggan Baru">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    `;
   }
 
   addToCart(productId, unitName) {
@@ -2430,14 +2719,19 @@ class KasirApp {
     const unit = product.units.find(u => u.unitName === unitName);
     if (!unit) return;
 
-    // Check stock
+    // Check stock (termasuk stok yang sedang ditahan di keranjang cabang pelanggan lain)
     const neededBaseUnit = unit.multiplier;
     const currentInCart = this.cart
       .filter(item => item.product.id === productId)
       .reduce((sum, item) => sum + (item.qty * item.unit.multiplier), 0);
+    const reservedOtherBranches = this.getReservedStockInOtherBranches(productId);
 
-    if (currentInCart + neededBaseUnit > product.stock) {
-      this.showToast(`Stok ${product.name} tidak mencukupi! Tersisa ${product.stock} ${product.baseUnit}`, "warning");
+    if (currentInCart + reservedOtherBranches + neededBaseUnit > product.stock) {
+      if (reservedOtherBranches > 0) {
+        this.showToast(`Stok ${product.name} tidak mencukupi! (${reservedOtherBranches} ${product.baseUnit} sedang berada di cabang pelanggan lain)`, "warning");
+      } else {
+        this.showToast(`Stok ${product.name} tidak mencukupi! Tersisa ${product.stock} ${product.baseUnit}`, "warning");
+      }
       return;
     }
 
@@ -2459,6 +2753,8 @@ class KasirApp {
       });
     }
 
+    this.syncActiveBranchFromUI();
+    this.renderCustomerBranches();
     this.renderCart();
   }
 
@@ -2471,12 +2767,13 @@ class KasirApp {
       return;
     }
 
-    // Stock check
+    // Stock check (termasuk cabang pelanggan lain)
     const otherUnitsInCart = this.cart
       .filter((it, idx) => it.product.id === item.product.id && idx !== index)
       .reduce((sum, it) => sum + (it.qty * it.unit.multiplier), 0);
+    const reservedOtherBranches = this.getReservedStockInOtherBranches(item.product.id);
 
-    const totalNeeded = otherUnitsInCart + (newQty * item.unit.multiplier);
+    const totalNeeded = otherUnitsInCart + reservedOtherBranches + (newQty * item.unit.multiplier);
     if (totalNeeded > item.product.stock) {
       this.showToast(`Stok ${item.product.name} tidak cukup untuk penambahan ini`, "warning");
       return;
@@ -2485,11 +2782,15 @@ class KasirApp {
     item.qty = newQty;
     item.subtotal = item.qty * item.sellPrice;
     item.hppTotal = item.qty * item.buyPrice;
+    this.syncActiveBranchFromUI();
+    this.renderCustomerBranches();
     this.renderCart();
   }
 
   removeFromCart(index) {
     this.cart.splice(index, 1);
+    this.syncActiveBranchFromUI();
+    this.renderCustomerBranches();
     this.renderCart();
   }
 
@@ -2497,6 +2798,14 @@ class KasirApp {
     this.cart = [];
     document.getElementById("cashReceivedInput").value = "";
     document.getElementById("cartDiscountInput").value = 0;
+    const activeBranch = this.getActiveBranch();
+    if (activeBranch) {
+      activeBranch.cart = this.cart;
+      activeBranch.discount = 0;
+      activeBranch.cashReceived = "";
+    }
+    this.syncActiveBranchFromUI();
+    this.renderCustomerBranches();
     this.renderCart();
   }
 
@@ -2508,13 +2817,16 @@ class KasirApp {
 
     if (countBadge) countBadge.textContent = this.cart.length;
     if (mobileCountBadge) mobileCountBadge.textContent = totalQty;
+    this.renderCustomerBranches();
 
     if (this.cart.length === 0) {
       container.innerHTML = `
-        <div id="cartEmptyState" class="h-full flex flex-col items-center justify-center text-slate-400 py-8">
-          <i class="fa-solid fa-cart-arrow-down text-3xl mb-2 opacity-40"></i>
-          <p class="text-xs font-semibold text-slate-500">Keranjang masih kosong</p>
-          <p class="text-[11px] text-slate-400">Klik satuan barang untuk menambahkan</p>
+        <div id="cartEmptyState" class="h-full flex flex-col items-center justify-center text-slate-400 py-10">
+          <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-basket-shopping text-xl text-slate-300"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-600">Keranjang masih kosong</p>
+          <p class="text-xs text-slate-400 mt-0.5">Pilih satuan barang untuk menambahkan</p>
         </div>
       `;
       this.updateCartSummary();
@@ -2522,30 +2834,25 @@ class KasirApp {
     }
 
     container.innerHTML = this.cart.map((item, idx) => `
-      <div class="bg-white border border-slate-200/90 rounded-xl p-2.5 shadow-2xs flex flex-col gap-2">
-        <div class="flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <h4 class="font-bold text-slate-900 text-xs truncate">${item.product.name}</h4>
-            <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
-              <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">${item.unit.unitName}</span>
-              <span class="text-[11px] text-slate-500 font-mono">@Rp ${item.sellPrice.toLocaleString("id-ID")}</span>
-            </div>
+      <div class="py-3 flex items-center gap-3 group">
+        <div class="min-w-0 flex-1">
+          <h4 class="font-semibold text-slate-900 text-[13px] leading-snug truncate">${item.product.name}</h4>
+          <div class="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500">
+            <span class="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-px rounded-md">${item.unit.unitName}</span>
+            <span class="tabular-nums">@ Rp ${item.sellPrice.toLocaleString("id-ID")}</span>
           </div>
-          <button onclick="app.removeFromCart(${idx})" class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md w-6 h-6 flex items-center justify-center text-xs shrink-0 transition" title="Hapus item">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
         </div>
-
-        <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
-          <!-- Qty Stepper -->
-          <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
-            <button onclick="app.updateCartQty(${idx}, -1)" class="w-7 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-200 font-bold text-xs transition">-</button>
-            <span class="px-2.5 h-6 flex items-center justify-center font-bold text-xs text-slate-900 bg-white min-w-[30px] border-x border-slate-200">${item.qty}</span>
-            <button onclick="app.updateCartQty(${idx}, 1)" class="w-7 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-200 font-bold text-xs transition">+</button>
+        <div class="flex flex-col items-end gap-1.5 shrink-0">
+          <div class="flex items-center gap-1">
+            <span class="font-bold text-slate-900 text-[13px] tabular-nums">Rp ${item.subtotal.toLocaleString("id-ID")}</span>
+            <button onclick="app.removeFromCart(${idx})" class="text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-md w-6 h-6 flex items-center justify-center text-xs transition" title="Hapus item">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
-          <!-- Subtotal -->
-          <div class="text-right">
-            <span class="font-bold text-slate-900 text-xs">Rp ${item.subtotal.toLocaleString("id-ID")}</span>
+          <div class="qty-stepper">
+            <button onclick="app.updateCartQty(${idx}, -1)" title="Kurangi"><i class="fa-solid fa-minus"></i></button>
+            <span>${item.qty}</span>
+            <button onclick="app.updateCartQty(${idx}, 1)" title="Tambah"><i class="fa-solid fa-plus"></i></button>
           </div>
         </div>
       </div>
@@ -2595,11 +2902,12 @@ class KasirApp {
     const change = cashReceived - total;
     if (change >= 0) {
       kembalianDisplay.textContent = `Rp ${change.toLocaleString("id-ID")}`;
-      kembalianDisplay.className = "px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-lg text-sm font-bold border border-emerald-200 truncate";
+      kembalianDisplay.className = `change-display ${cashReceived > 0 ? 'is-ok' : ''}`;
     } else {
       kembalianDisplay.textContent = `Kurang Rp ${Math.abs(change).toLocaleString("id-ID")}`;
-      kembalianDisplay.className = "px-3 py-1.5 bg-rose-50 text-rose-700 rounded-lg text-sm font-bold border border-rose-200 truncate";
+      kembalianDisplay.className = "change-display is-short";
     }
+    this.syncActiveBranchFromUI();
   }
 
   // ==================== CHECKOUT PROCESS ====================
@@ -2621,8 +2929,10 @@ class KasirApp {
     const total = Math.max(0, subtotal - discount);
     const totalHpp = this.cart.reduce((sum, i) => sum + i.hppTotal, 0);
 
+    const activeBranch = this.getActiveBranch();
     const paymentType = document.getElementById("paymentTypeSelect").value;
-    const customerName = document.getElementById("customerNameInput").value.trim() || "Pelanggan Umum";
+    const rawCustomerName = document.getElementById("customerNameInput").value.trim();
+    const customerName = rawCustomerName || (activeBranch && this.customerBranches.length > 1 ? activeBranch.defaultLabel : "Pelanggan Umum");
     const cashReceived = Number(document.getElementById("cashReceivedInput").value) || total;
 
     if (paymentType === "Tunai" && cashReceived < total) {
@@ -2703,10 +3013,8 @@ class KasirApp {
     this.renderReceipt(transaction);
     document.getElementById("receiptModal").classList.remove("hidden");
 
-    // Reset Cart & POS UI
-    this.clearCart();
-    document.getElementById("customerNameInput").value = "";
-    this.renderPosProducts();
+    // Reset atau tutup cabang pelanggan yang baru selesai & otomatis kembali ke cabang pelanggan yang menunggu
+    this.closeCustomerBranch(this.activeBranchId, true);
     this.showToast(`Transaksi ${invoiceNo} berhasil disimpan!`, "success");
 
     // Refresh otomatis: saat online upload ke Google Sheets lalu segarkan data; saat offline tetap tersimpan lokal
@@ -2920,6 +3228,11 @@ class KasirApp {
 
     // 4. Tindakan Sesuai Pilihan Tombol
     if (mode === "reload_to_cart") {
+      // Jika keranjang aktif sedang ada isinya, otomatis buatkan cabang pelanggan baru agar tidak menimpa pesanan yang sedang berjalan
+      if (this.cart && this.cart.length > 0) {
+        this.addCustomerBranch();
+      }
+
       // Masukkan kembali semua barang ke Keranjang Kasir
       this.cart = tx.items.map(item => {
         const prod = this.products.find(p => p.id === item.productId) || {
@@ -2957,8 +3270,10 @@ class KasirApp {
       const discountInput = document.getElementById("cartDiscountInput");
       if (discountInput) discountInput.value = tx.discount || 0;
 
+      this.syncActiveBranchFromUI();
       this.closeCancelModal();
       this.switchTab("pos");
+      this.renderCustomerBranches();
       this.renderCart();
       this.renderPosProducts();
       this.showToast(`Transaksi ${invoiceNo} dibatalkan! Barang dimuat ke kasir untuk ditambah.`, "success");
